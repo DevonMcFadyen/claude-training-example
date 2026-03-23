@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run test:coverage)",
+      "Bash(npm start)",
+      "Bash(npm run seed)",
+      "Bash(npx prisma *)",
+      "Bash(git *)"
+    ]
+  }
+}
