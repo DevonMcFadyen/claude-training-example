@@ -10,9 +10,16 @@ describe('OrderService', () => {
         { productId: TEST_PRODUCT_3_ID, quantity: 1 },
       ]);
       expect(order).toHaveProperty('id');
-      expect(order.total).toBe(7999); // qty=1, so total = unitPrice (hides BUG 1)
+      expect(order.total).toBe(7999);
       expect(order.items).toHaveLength(1);
       testOrderId = order.id;
+    });
+
+    it('creates order with multi-quantity item and returns correct total', async () => {
+      const order = await createOrder(TEST_CUSTOMER_ID, [
+        { productId: TEST_PRODUCT_3_ID, quantity: 3 },
+      ]);
+      expect(order.total).toBe(7999 * 3); // 23997 cents
     });
   });
 

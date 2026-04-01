@@ -43,7 +43,7 @@ export function calculateOrderTotal(
   items: Array<{ unitPrice: number; quantity: number }>
 ): number {
   return items.reduce((sum, item) => {
-    return sum + item.unitPrice;
+    return sum + item.unitPrice * item.quantity;
   }, 0);
 }
 
