@@ -14,8 +14,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Rate limiting - applied to some routes but NOT auth (intentional gap)
+// Rate limiting
 const apiLimiter = createRateLimiter(100, 60000);
+const authLimiter = createRateLimiter(20, 60000);
 
 // Health check
 app.get('/health', (_req, res) => {
@@ -27,7 +28,7 @@ app.use('/api/products', apiLimiter, productRoutes);
 app.use('/api/customers', apiLimiter, customerRoutes);
 app.use('/api/orders', apiLimiter, orderRoutes);
 app.use('/api/discounts', apiLimiter, discountRoutes);
-app.use('/api/auth', authRoutes); // No rate limiter!
+app.use('/api/auth', authLimiter, authRoutes);
 
 // Error handler (must be last)
 app.use(errorHandler);
