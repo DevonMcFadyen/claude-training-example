@@ -1,3 +1,8 @@
+jest.mock('../src/config/redis', () => {
+  const { RedisMock } = require('./helpers/redisMock');
+  return { __esModule: true, default: new RedisMock() };
+});
+
 process.env.DATABASE_URL = 'file:./test.db';
 
 import { execSync } from 'child_process';
